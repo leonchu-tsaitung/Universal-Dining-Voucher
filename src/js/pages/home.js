@@ -4,7 +4,6 @@
 const HomePage = {
     // Page state
     voucher: null,
-    debugMode: false,
 
     // Initialize page
     async init() {
@@ -21,49 +20,6 @@ const HomePage = {
 
         // Initialize iframe
         this.initializeVoucherIframe();
-
-        // Enable debug mode for local development
-        this.enableDebugMode();
-    },
-
-    // Enable debug mode for development
-    enableDebugMode() {
-        // Enable debug mode if running locally
-        if (window.location.protocol === 'file:' || window.location.hostname === 'localhost') {
-            this.debugMode = true;
-            console.log('Debug mode enabled for local development');
-
-            // Add debug controls
-            this.addDebugControls();
-        }
-    },
-
-    // Add debug controls for testing iframe communication
-    addDebugControls() {
-        if (!this.debugMode) return;
-
-        const debugPanel = document.createElement('div');
-        debugPanel.innerHTML = `
-            <div style="position: fixed; top: 10px; right: 10px; background: #f0f0f0; padding: 10px; border-radius: 5px; font-size: 12px; z-index: 1000;">
-                <strong>Debug Controls</strong><br>
-                <button onclick="HomePage.refreshVoucherIframe()">Refresh Iframe</button><br>
-                <button onclick="HomePage.getIframeVoucherData()">Get Card Data</button><br>
-                <button onclick="HomePage.toggleDebugInfo()">Toggle Debug Info</button>
-            </div>
-        `;
-        document.body.appendChild(debugPanel);
-    },
-
-    // Toggle debug info visibility
-    toggleDebugInfo() {
-        const iframe = document.getElementById('voucherIframe');
-        if (iframe && iframe.contentWindow) {
-            const targetOrigin = window.location.origin || '*';
-            iframe.contentWindow.postMessage({
-                type: 'toggleDebug',
-                source: 'memberCenter'
-            }, targetOrigin);
-        }
     },
 
     // Load voucher data
@@ -336,6 +292,3 @@ const HomePage = {
 document.addEventListener('DOMContentLoaded', () => {
     HomePage.init();
 });
-
-// Export for debugging
-window.HomePage = HomePage;

@@ -69,6 +69,10 @@
 .status-used { color: #e0e0e0; }    /* Light Grey */
 .status-expired { color: #ef9a9a; } /* Light Red */
 
+.terms-content {
+    padding: 16px;
+}
+
 /* Map Styles */
 #mapContainer {
     width: 100%;

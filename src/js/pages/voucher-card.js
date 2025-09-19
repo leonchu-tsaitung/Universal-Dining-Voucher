@@ -212,9 +212,6 @@ const VoucherCard = {
                 case 'getCardData':
                     this.sendCardData();
                     break;
-                case 'toggleDebug':
-                    this.toggleDebugMode();
-                    break;
                 default:
                     console.log('Unknown message type:', type);
             }
@@ -283,35 +280,6 @@ const VoucherCard = {
             'inactive': '未啟用'
         };
         return statusTexts[status] || '未知狀態';
-    },
-
-    // Debug helpers
-    enableDebugMode() {
-        const debugInfo = document.getElementById('debugInfo');
-        if (debugInfo) {
-            debugInfo.style.display = 'block';
-        }
-        console.log('Debug mode enabled for voucher card');
-    },
-
-    toggleDebugMode() {
-        const debugInfo = document.getElementById('debugInfo');
-        if (debugInfo) {
-            debugInfo.style.display = debugInfo.style.display === 'none' ? 'block' : 'none';
-        }
-        console.log('Debug mode toggled for voucher card');
-    },
-
-    getCardInfo() {
-        return {
-            voucher: this.voucher,
-            dimensions: {
-                height: document.body.scrollHeight,
-                width: document.body.scrollWidth
-            },
-            isInIframe: window.parent !== window,
-            parentOrigin: this.parentOrigin
-        };
     }
 };
 
@@ -319,9 +287,6 @@ const VoucherCard = {
 document.addEventListener('DOMContentLoaded', () => {
     VoucherCard.init();
 });
-
-// Expose for iframe communication and debugging
-window.VoucherCard = VoucherCard;
 
 // Auto-resize handling
 window.addEventListener('resize', () => {
