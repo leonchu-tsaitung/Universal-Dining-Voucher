@@ -101,27 +101,32 @@ const VoucherDetailPage = {
 
     // Render voucher preview
     renderVoucherPreview() {
-        const container = document.getElementById('voucherPreviewCard');
+        const container = document.getElementById('voucherDetailDisplay');
         if (!container || !this.voucher) return;
 
         container.innerHTML = `
-            <div class="voucher-design">
-                <div class="voucher-pattern">
-                    <i class="material-icons">restaurant</i>
+            <div class="voucher-display-main">
+                <div class="voucher-display-value">
+                    <span class="currency">${this.voucher.currency}</span>
+                    <span class="value">${this.voucher.value}</span>
                 </div>
-                <h3 class="voucher-value">${this.voucher.currency}${this.voucher.value} <small>折價券</small></h3>
-                <p class="voucher-name">${this.voucher.name}</p>
+                <div class="voucher-display-info">
+                    <h3 class="name">${this.voucher.name}</h3>
+                    <p class="brand">由 ${this.voucher.brandPartner} 提供</p>
+                </div>
             </div>
-            <div class="voucher-info">
-                <div class="voucher-details">
-                    <p>有效期限: <span>${this.formatDate(this.voucher.validUntil)}</span></p>
-                    <span class="voucher-status ${this.voucher.status}">
-                        ${this.getStatusText(this.voucher.status)}
-                    </span>
+            <div class="voucher-display-meta">
+                <div class="meta-item">
+                    <span>狀態</span>
+                    <strong class="status-${this.voucher.status}">${this.getStatusText(this.voucher.status)}</strong>
                 </div>
-                <div class="voucher-details">
-                    <p>最低消費: <span>${this.voucher.currency}${this.voucher.minOrderAmount}</span></p>
-                    <p>品牌: <span>${this.voucher.brandPartner}</span></p>
+                <div class="meta-item">
+                    <span>有效期限</span>
+                    <strong>${this.formatDate(this.voucher.validUntil)}</strong>
+                </div>
+                <div class="meta-item">
+                    <span>最低消費</span>
+                    <strong>${this.voucher.currency}${this.voucher.minOrderAmount}</strong>
                 </div>
             </div>
         `;

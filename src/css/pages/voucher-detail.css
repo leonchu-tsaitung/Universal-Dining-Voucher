@@ -1,8 +1,80 @@
+/* Styles for new voucher display */
+.voucher-detail-display {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 8px; /* Match margin of other detail-sections */
+}
+
+.voucher-display-main {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.voucher-display-value {
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.voucher-display-value .currency {
+    font-size: 20px;
+    opacity: 0.8;
+}
+
+.voucher-display-value .value {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    display: block;
+}
+
+.voucher-display-info .name {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.voucher-display-info .brand {
+    margin: 4px 0 0 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.voucher-display-meta {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 16px;
+}
+
+.voucher-display-meta .meta-item {
+    text-align: center;
+}
+
+.voucher-display-meta .meta-item span {
+    font-size: 12px;
+    opacity: 0.8;
+    display: block;
+}
+
+.voucher-display-meta .meta-item strong {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.status-active { color: #81c784; } /* Light Green */
+.status-used { color: #e0e0e0; }    /* Light Grey */
+.status-expired { color: #ef9a9a; } /* Light Red */
+
+/* Map Styles */
 #mapContainer {
     width: 100%;
-    height: 500px; /* Or any desired height */
+    height: 500px;
     border-radius: 8px;
-    overflow: hidden; /* Ensures the map corners are rounded */
+    overflow: hidden;
 }
 
 #map {
@@ -10,7 +82,6 @@
     height: 100%;
 }
 
-/* Leaflet popup customization */
 .leaflet-popup-content-wrapper {
     border-radius: 4px;
 }
