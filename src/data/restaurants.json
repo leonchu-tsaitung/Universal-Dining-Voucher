@@ -1,0 +1,206 @@
+[
+    {
+        "id": "rest_001",
+        "name": "美味小館",
+        "type": "中式料理",
+        "region": "台北市",
+        "address": "台北市大安區復興南路一段123號",
+        "phone": "02-2345-6789",
+        "coordinates": {
+            "lat": 25.0330,
+            "lng": 121.5654
+        },
+        "rating": 4.5,
+        "priceRange": "$$",
+        "openHours": "11:00-22:00",
+        "acceptsVoucher": true,
+        "description": "道地中式料理，招牌紅燒肉必點"
+    },
+    {
+        "id": "rest_002",
+        "name": "義大利廚房",
+        "type": "西式料理",
+        "region": "台北市",
+        "address": "台北市信義區忠孝東路五段68號",
+        "phone": "02-2765-4321",
+        "coordinates": {
+            "lat": 25.0401,
+            "lng": 121.5666
+        },
+        "rating": 4.2,
+        "priceRange": "$$$",
+        "openHours": "17:00-23:00",
+        "acceptsVoucher": true,
+        "description": "正宗義式料理，手工義大利麵與薄餅"
+    },
+    {
+        "id": "rest_003",
+        "name": "日式拉麵屋",
+        "type": "日式料理",
+        "region": "台北市",
+        "address": "台北市中山區民生東路二段345號",
+        "phone": "02-2567-8901",
+        "coordinates": {
+            "lat": 25.0569,
+            "lng": 121.5344
+        },
+        "rating": 4.3,
+        "priceRange": "$$",
+        "openHours": "11:30-21:30",
+        "acceptsVoucher": true,
+        "description": "濃郁豚骨拉麵，湯頭熬煮12小時"
+    },
+    {
+        "id": "rest_004",
+        "name": "韓式烤肉",
+        "type": "韓式料理",
+        "region": "新北市",
+        "address": "新北市板橋區文化路一段567號",
+        "phone": "02-2890-1234",
+        "coordinates": {
+            "lat": 25.0118,
+            "lng": 121.4627
+        },
+        "rating": 4.1,
+        "priceRange": "$$",
+        "openHours": "16:00-24:00",
+        "acceptsVoucher": true,
+        "description": "韓式烤肉專門店，無限量小菜供應"
+    },
+    {
+        "id": "rest_005",
+        "name": "咖啡廳與輕食",
+        "type": "咖啡廳",
+        "region": "台北市",
+        "address": "台北市大同區重慶北路三段78號",
+        "phone": "02-2598-7654",
+        "coordinates": {
+            "lat": 25.0735,
+            "lng": 121.5156
+        },
+        "rating": 4.4,
+        "priceRange": "$",
+        "openHours": "08:00-22:00",
+        "acceptsVoucher": true,
+        "description": "精品咖啡與手作甜點的溫馨空間"
+    },
+    {
+        "id": "rest_006",
+        "name": "泰式料理屋",
+        "type": "泰式料理",
+        "region": "台北市",
+        "address": "台北市松山區南京東路四段156號",
+        "phone": "02-2546-7890",
+        "coordinates": {
+            "lat": 25.0518,
+            "lng": 121.5505
+        },
+        "rating": 4.0,
+        "priceRange": "$$",
+        "openHours": "11:00-21:30",
+        "acceptsVoucher": true,
+        "description": "道地泰式風味，椰汁咖哩與酸辣湯"
+    },
+    {
+        "id": "rest_007",
+        "name": "港式茶餐廳",
+        "type": "港式料理",
+        "region": "台北市",
+        "address": "台北市萬華區西門町成都路87號",
+        "phone": "02-2371-5678",
+        "coordinates": {
+            "lat": 25.0420,
+            "lng": 121.5087
+        },
+        "rating": 4.2,
+        "priceRange": "$$",
+        "openHours": "07:00-23:00",
+        "acceptsVoucher": true,
+        "description": "港式茶餐廳，港式奶茶與點心"
+    },
+    {
+        "id": "rest_008",
+        "name": "法式小酒館",
+        "type": "西式料理",
+        "region": "台北市",
+        "address": "台北市中正區羅斯福路三段45號",
+        "phone": "02-2369-4567",
+        "coordinates": {
+            "lat": 25.0173,
+            "lng": 121.5278
+        },
+        "rating": 4.6,
+        "priceRange": "$$$",
+        "openHours": "18:00-24:00",
+        "acceptsVoucher": true,
+        "description": "法式精緻料理，紅酒與起司專門"
+    },
+    {
+        "id": "rest_009",
+        "name": "印度料理",
+        "type": "印度料理",
+        "region": "新北市",
+        "address": "新北市永和區中山路一段234號",
+        "phone": "02-2923-1234",
+        "coordinates": {
+            "lat": 25.0173,
+            "lng": 121.5154
+        },
+        "rating": 3.9,
+        "priceRange": "$$",
+        "openHours": "11:30-22:00",
+        "acceptsVoucher": true,
+        "description": "道地印度咖哩與烤餅，香料豐富"
+    },
+    {
+        "id": "rest_010",
+        "name": "美式漢堡店",
+        "type": "美式料理",
+        "region": "台北市",
+        "address": "台北市士林區文林路102號",
+        "phone": "02-2881-9876",
+        "coordinates": {
+            "lat": 25.0874,
+            "lng": 121.5240
+        },
+        "rating": 4.1,
+        "priceRange": "$$",
+        "openHours": "11:00-23:00",
+        "acceptsVoucher": true,
+        "description": "美式漢堡與薯條，現做牛肉漢堡"
+    },
+    {
+        "id": "rest_011",
+        "name": "素食健康餐",
+        "type": "素食料理",
+        "region": "台北市",
+        "address": "台北市內湖區成功路四段188號",
+        "phone": "02-2790-3456",
+        "coordinates": {
+            "lat": 25.0847,
+            "lng": 121.5773
+        },
+        "rating": 4.3,
+        "priceRange": "$",
+        "openHours": "08:00-20:00",
+        "acceptsVoucher": true,
+        "description": "健康素食料理，有機蔬菜與養生湯品"
+    },
+    {
+        "id": "rest_012",
+        "name": "燒烤居酒屋",
+        "type": "日式料理",
+        "region": "新北市",
+        "address": "新北市中和區景平路45號",
+        "phone": "02-2942-7890",
+        "coordinates": {
+            "lat": 24.9951,
+            "lng": 121.4962
+        },
+        "rating": 4.4,
+        "priceRange": "$$",
+        "openHours": "17:30-01:00",
+        "acceptsVoucher": true,
+        "description": "日式居酒屋，燒烤與清酒的完美組合"
+    }
+]

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1976d2">
+    <title>券詳細資訊 - 通用餐飲折價券</title>
+
+    <!-- Material Design Lite -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="https://code.getmdl.io/1.3.0/material.indigo-pink.min.css">
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/pages/voucher-detail.css">
+</head>
+<body>
+    <!-- Voucher Detail Page Layout -->
+    <div class="voucher-detail-page">
+        <!-- Header with back button -->
+        <div class="detail-header">
+            <button class="back-button mdl-button mdl-js-button mdl-button--icon" onclick="VoucherDetailPage.goBack()">
+                <i class="material-icons">arrow_back</i>
+            </button>
+            <h4>券詳細資訊</h4>
+        </div>
+
+        <!-- Voucher Card Preview -->
+        <div class="voucher-preview">
+            <div id="voucherPreviewCard" class="voucher-card compact">
+                <!-- Voucher card will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Voucher Terms -->
+        <div class="detail-section">
+            <h5>使用條款</h5>
+            <div id="voucherTerms" class="terms-content">
+                <!-- Terms will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Restaurant List -->
+        <div class="detail-section">
+            <div class="section-header">
+                <h5>適用餐廳 (<span id="totalRestaurantCount">0</span> 家)</h5>
+                <div class="view-toggle">
+                    <button id="listViewBtn" class="mdl-button mdl-js-button mdl-button--accent active">
+                        <i class="material-icons">list</i> 列表
+                    </button>
+                    <button id="mapViewBtn" class="mdl-button mdl-js-button" disabled>
+                        <i class="material-icons">map</i> 地圖
+                    </button>
+                </div>
+            </div>
+
+            <!-- Restaurant filters -->
+            <div id="restaurantFilters" class="filter-section">
+                <!-- Filters will be rendered here -->
+            </div>
+
+            <!-- Restaurant statistics -->
+            <div class="restaurant-stats">
+                <p>共找到 <span id="restaurantCount">0</span> 家餐廳</p>
+            </div>
+
+            <!-- Restaurant List -->
+            <div id="restaurantList" class="restaurant-list">
+                <!-- Restaurant list will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Use Voucher Button -->
+        <div class="detail-actions">
+            <button class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored use-voucher-btn"
+                    onclick="VoucherDetailPage.useVoucher()">
+                <i class="material-icons">payment</i> 使用此券
+            </button>
+        </div>
+    </div>
+
+    <!-- Material Design Lite JS -->
+    <script defer src="https://code.getmdl.io/1.3.0/material.min.js"></script>
+
+    <!-- Core modules -->
+    <script src="../js/restaurant.js"></script>
+    <script src="../js/voucher.js"></script>
+
+    <!-- Page-specific JavaScript -->
+    <script src="../js/pages/voucher-detail.js"></script>
+</body>
+</html>

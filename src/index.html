@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1976d2">
+    <title>會員中心 - 我的優惠券</title>
+
+    <!-- Material Design Lite -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="https://code.getmdl.io/1.3.0/material.indigo-pink.min.css">
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages/home.css">
+</head>
+<body>
+    <!-- Always shows a header, even in smaller screens. -->
+    <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header">
+        <header class="mdl-layout__header">
+            <div class="mdl-layout__header-row">
+                <!-- Back button for detail pages -->
+                <button id="headerBackBtn" class="mdl-button mdl-js-button mdl-button--icon" style="display: none;" onclick="App.navigate('home')">
+                    <i class="material-icons">arrow_back</i>
+                </button>
+                <!-- Title -->
+                <span class="mdl-layout-title" id="headerTitle">會員中心</span>
+                <!-- Add spacer, to align navigation to the right -->
+                <div class="mdl-layout-spacer"></div>
+                <!-- Navigation -->
+                <nav class="mdl-navigation mdl-layout--large-screen-only">
+                    <a class="mdl-navigation__link" href="#home">首頁</a>
+                    <a class="mdl-navigation__link" href="#vouchers">我的優惠券</a>
+                </nav>
+            </div>
+        </header>
+
+        <div class="mdl-layout__drawer">
+            <span class="mdl-layout-title">會員中心</span>
+            <nav class="mdl-navigation">
+                <a class="mdl-navigation__link" href="#home">首頁</a>
+                <a class="mdl-navigation__link" href="#vouchers">我的優惠券</a>
+                <a class="mdl-navigation__link" href="#profile">個人資料</a>
+                <a class="mdl-navigation__link" href="#settings">設定</a>
+            </nav>
+        </div>
+
+        <main class="mdl-layout__content">
+            <div class="page-content">
+                <!-- Member Center Mock -->
+                <div class="member-center">
+                    <div class="member-header">
+                        <div class="mdl-grid">
+                            <div class="mdl-cell mdl-cell--12-col">
+                                <div class="member-info">
+                                    <div class="avatar">
+                                        <i class="material-icons">account_circle</i>
+                                    </div>
+                                    <div class="member-details">
+                                        <h4>歡迎回來，會員</h4>
+                                        <p>黃金會員 | 點數: 1,280</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-divider">
+                        <h5>我的優惠券</h5>
+                    </div>
+
+                    <!-- Voucher Container -->
+                    <div id="voucherContainer" class="voucher-container">
+                        <!-- Embedded Voucher Card -->
+                        <div class="voucher-iframe-wrapper">
+                            <iframe
+                                id="voucherIframe"
+                                src="pages/voucher-card.html"
+                                class="voucher-iframe"
+                                title="通用餐飲折價券"
+                                frameborder="0"
+                                scrolling="no">
+                            </iframe>
+                        </div>
+
+                        <!-- Fallback for browsers that don't support iframe -->
+                        <noscript>
+                            <div class="iframe-fallback">
+                                <p>您的瀏覽器不支援嵌入內容，請直接<a href="pages/voucher-card.html" target="_blank">點擊此處查看券面</a></p>
+                            </div>
+                        </noscript>
+                    </div>
+
+                    <div class="section-divider">
+                        <h5>其他服務</h5>
+                    </div>
+
+                    <!-- Other member services -->
+                    <div class="mdl-grid other-services">
+                        <div class="mdl-cell mdl-cell--6-col mdl-cell--4-col-tablet mdl-cell--2-col-phone">
+                            <div class="service-card mdl-card mdl-shadow--2dp">
+                                <div class="mdl-card__title">
+                                    <i class="material-icons">history</i>
+                                    <span>歷史訂單</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mdl-cell mdl-cell--6-col mdl-cell--4-col-tablet mdl-cell--2-col-phone">
+                            <div class="service-card mdl-card mdl-shadow--2dp">
+                                <div class="mdl-card__title">
+                                    <i class="material-icons">favorite</i>
+                                    <span>我的收藏</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mdl-cell mdl-cell--6-col mdl-cell--4-col-tablet mdl-cell--2-col-phone">
+                            <div class="service-card mdl-card mdl-shadow--2dp">
+                                <div class="mdl-card__title">
+                                    <i class="material-icons">location_on</i>
+                                    <span>地址管理</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mdl-cell mdl-cell--6-col mdl-cell--4-col-tablet mdl-cell--2-col-phone">
+                            <div class="service-card mdl-card mdl-shadow--2dp">
+                                <div class="mdl-card__title">
+                                    <i class="material-icons">help</i>
+                                    <span>客服中心</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Page containers for SPA navigation -->
+    <div id="pageContainer" style="display: none;">
+        <!-- Pages will be loaded here -->
+    </div>
+
+    <!-- Material Design Lite JS -->
+    <script defer src="https://code.getmdl.io/1.3.0/material.min.js"></script>
+
+    <!-- Core modules -->
+    <script src="js/app.js"></script>
+    <script src="js/restaurant.js"></script>
+    <script src="js/voucher.js"></script>
+
+    <!-- Page-specific JavaScript -->
+    <script src="js/pages/home.js"></script>
+</body>
+</html>

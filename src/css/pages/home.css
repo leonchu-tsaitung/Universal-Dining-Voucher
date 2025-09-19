@@ -1,0 +1,315 @@
+/* Home Page (Member Center) Specific Styles */
+
+/* Member Center Layout */
+.member-center {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+    background: #f5f5f5;
+}
+
+/* Member Header */
+.member-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+
+.member-info {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+}
+
+.avatar {
+    margin-right: 16px;
+}
+
+.avatar i {
+    font-size: 64px;
+}
+
+.member-details h4 {
+    margin: 0 0 8px 0;
+    font-weight: 400;
+}
+
+.member-details p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 14px;
+}
+
+/* Section Divider */
+.section-divider {
+    padding: 16px;
+    background: white;
+    border-bottom: 1px solid #e0e0e0;
+    margin: 20px 0 0 0;
+}
+
+.section-divider h5 {
+    margin: 0;
+    font-weight: 500;
+    color: #424242;
+    font-size: 18px;
+}
+
+/* Voucher Container */
+.voucher-container {
+    padding: 16px;
+    background: white;
+    min-height: 200px;
+}
+
+/* Voucher iframe wrapper */
+.voucher-iframe-wrapper {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.voucher-iframe-wrapper:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+/* Voucher iframe */
+.voucher-iframe {
+    width: 100%;
+    height: 280px;
+    border: none;
+    display: block;
+    background: #f8f9fa;
+    transition: height 0.3s ease;
+}
+
+/* Iframe fallback */
+.iframe-fallback {
+    text-align: center;
+    padding: 40px 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 2px dashed #ddd;
+}
+
+.iframe-fallback p {
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.iframe-fallback a {
+    color: #1976d2;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.iframe-fallback a:hover {
+    text-decoration: underline;
+}
+
+/* Note: Voucher card styles moved to voucher-card.css as it's now an independent iframe */
+
+/* Other Services */
+.other-services {
+    padding: 16px;
+    background: white;
+}
+
+.service-card {
+    width: 100%;
+    min-height: 80px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+}
+
+.service-card .mdl-card__title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    flex-direction: column;
+    text-align: center;
+}
+
+.service-card .mdl-card__title i {
+    margin-bottom: 8px;
+    color: #757575;
+    font-size: 32px;
+}
+
+.service-card .mdl-card__title span {
+    color: #424242;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Loading state */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+
+.loading .mdl-spinner {
+    width: 48px;
+    height: 48px;
+}
+
+/* Header Navigation */
+.mdl-layout__header {
+    background: #1976d2;
+}
+
+.mdl-layout__header .mdl-layout-title {
+    color: white;
+}
+
+.mdl-navigation__link {
+    color: rgba(255,255,255,0.8) !important;
+    transition: color 0.3s ease;
+}
+
+.mdl-navigation__link:hover {
+    color: white !important;
+}
+
+/* Drawer Navigation */
+.mdl-layout__drawer .mdl-navigation__link {
+    color: #424242 !important;
+}
+
+.mdl-layout__drawer .mdl-navigation__link:hover {
+    color: #1976d2 !important;
+    background: rgba(25, 118, 210, 0.08);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .voucher-value {
+        font-size: 36px;
+    }
+
+    .voucher-value small {
+        font-size: 20px;
+    }
+
+    .voucher-name {
+        font-size: 16px;
+    }
+
+    .voucher-design {
+        padding: 20px;
+    }
+
+    .member-info {
+        padding: 0 12px;
+    }
+
+    .avatar i {
+        font-size: 48px;
+    }
+
+    .service-card .mdl-card__title {
+        padding: 12px;
+    }
+
+    .service-card .mdl-card__title i {
+        font-size: 24px;
+        margin-bottom: 4px;
+    }
+}
+
+@media (min-width: 840px) {
+    .voucher-container {
+        padding: 24px;
+    }
+
+    .section-divider {
+        padding: 20px 24px;
+    }
+
+    .other-services {
+        padding: 24px;
+    }
+
+    .service-card .mdl-card__title {
+        flex-direction: row;
+        text-align: left;
+    }
+
+    .service-card .mdl-card__title i {
+        margin-bottom: 0;
+        margin-right: 12px;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.voucher-card {
+    animation: fadeIn 0.5s ease;
+}
+
+.member-header {
+    animation: slideInFromLeft 0.3s ease;
+}
+
+.service-card {
+    animation: fadeIn 0.3s ease;
+}
+
+/* Focus states for accessibility */
+.voucher-card:focus {
+    outline: 2px solid #1976d2;
+    outline-offset: 2px;
+}
+
+.service-card:focus {
+    outline: 2px solid #1976d2;
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .voucher-design {
+        background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+    }
+
+    .voucher-status {
+        border: 2px solid #000;
+    }
+}
