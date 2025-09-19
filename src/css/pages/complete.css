@@ -1,0 +1,112 @@
+/* Styles for Completion Page */
+.complete-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 24px;
+}
+
+.complete-content h1 {
+    font-size: 2.5rem;
+    margin-top: 24px;
+    margin-bottom: 8px;
+    animation: fadeInDown 0.5s ease-out;
+}
+
+.complete-content p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 32px;
+    animation: fadeInUp 0.5s ease-out 0.2s;
+    animation-fill-mode: both;
+}
+
+#homeBtn {
+    animation: fadeInUp 0.5s ease-out 0.4s;
+    animation-fill-mode: both;
+}
+
+/* Success Animation */
+.success-animation {
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
+.checkmark-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: white;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transform: scale(0);
+    animation: scaleUp 0.4s ease-out 0.2s forwards;
+}
+
+.checkmark-stem {
+    position: absolute;
+    width: 8px;
+    height: 45px;
+    background-color: #4caf50;
+    left: 48px;
+    top: 25px;
+    transform: rotate(45deg) scaleY(0);
+    transform-origin: top;
+    animation: drawStem 0.3s ease-out 0.6s forwards;
+}
+
+.checkmark-kick {
+    position: absolute;
+    width: 8px;
+    height: 80px;
+    background-color: #4caf50;
+    left: 28px;
+    top: 40px;
+    transform: rotate(-45deg) scaleY(0);
+    transform-origin: top;
+    animation: drawKick 0.4s ease-out 0.8s forwards;
+}
+
+@keyframes scaleUp {
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes drawStem {
+    to {
+        transform: rotate(45deg) scaleY(1);
+    }
+}
+
+@keyframes drawKick {
+    to {
+        transform: rotate(-45deg) scaleY(1);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

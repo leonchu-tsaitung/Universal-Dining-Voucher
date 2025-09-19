@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>核銷優惠券</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="https://code.getmdl.io/1.3.0/material.indigo-pink.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/pages/redeem.css">
+</head>
+<body>
+    <div class="redeem-page">
+        <div class="detail-header">
+            <button class="back-button mdl-button mdl-js-button mdl-button--icon" onclick="window.history.back()">
+                <i class="material-icons">arrow_back</i>
+            </button>
+            <h4>核銷優惠券</h4>
+        </div>
+
+        <div class="redeem-content">
+            <div id="redeemInfoCard" class="redeem-info-card mdl-card mdl-shadow--2dp">
+                <div class="mdl-card__title">
+                    <h2 id="restaurantName" class="mdl-card__title-text">餐廳名稱</h2>
+                </div>
+                <div class="mdl-card__supporting-text">
+                    <p>您正在為此餐廳使用優惠券</p>
+                    <div id="voucherValue" class="voucher-value-display">NT$100</div>
+                    <p id="voucherName">通用餐飲折價券</p>
+                </div>
+            </div>
+
+            <div class="barcode-section">
+                <h5>請出示此條碼給店員</h5>
+                <svg id="barcode"></svg>
+                <p class="barcode-note">（此為 Demo 條碼）</p>
+            </div>
+
+            <div class="redeem-actions">
+                <button id="redeemBtn" class="mdl-button mdl-js-button mdl-button--raised mdl-button--accent">
+                    <i class="material-icons">check_circle</i>
+                    店員確認核銷
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@latest/dist/JsBarcode.all.min.js"></script>
+    <script defer src="https://code.getmdl.io/1.3.0/material.min.js"></script>
+    <script src="../js/pages/redeem.js"></script>
+</body>
+</html>

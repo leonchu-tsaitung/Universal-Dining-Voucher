@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使用優惠券 - 輸入核銷代碼</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="https://code.getmdl.io/1.3.0/material.indigo-pink.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/pages/use-voucher.css">
+</head>
+<body>
+    <div class="use-voucher-page">
+        <div class="detail-header">
+            <button class="back-button mdl-button mdl-js-button mdl-button--icon" onclick="window.history.back()">
+                <i class="material-icons">arrow_back</i>
+            </button>
+            <h4>使用優惠券</h4>
+        </div>
+
+        <div class="use-voucher-content">
+            <div class="qr-scanner">
+                <div class="camera-container">
+                    <video id="cameraStream" autoplay playsinline></video>
+                    <div class="scanner-frame"></div>
+                </div>
+                <p id="cameraStatus" class="scanner-note">正在請求相機權限...</p>
+            </div>
+
+            <div class="divider-text">或手動輸入</div>
+
+            <div class="code-input-section">
+                <div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+                    <input class="mdl-textfield__input" type="text" id="redemptionCode">
+                    <label class="mdl-textfield__label" for="redemptionCode">請輸入店員提供之核銷代碼</label>
+                </div>
+                <button id="confirmCodeBtn" class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored">
+                    確認代碼
+                </button>
+                <p id="errorMessage" class="error-message"></p>
+            </div>
+        </div>
+    </div>
+
+    <script defer src="https://code.getmdl.io/1.3.0/material.min.js"></script>
+    <script src="../js/pages/use-voucher.js"></script>
+</body>
+</html>

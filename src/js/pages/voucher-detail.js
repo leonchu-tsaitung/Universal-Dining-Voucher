@@ -4,7 +4,8 @@
 const VoucherDetailPage = {
     // Page state
     voucher: null,
-    selectedRestaurant: null,
+    map: null,
+    mapMarkers: [],
 
     // Initialize page
     async init() {
@@ -16,28 +17,34 @@ const VoucherDetailPage = {
         // Initialize restaurant module
         if (window.RestaurantModule) {
             await window.RestaurantModule.init();
-            this.setupRestaurantListeners();
         }
 
         // Render page content
         this.render();
 
-        // Setup event listeners
+        // Setup event listeners and map
         this.setupEventListeners();
+        this.setupFilterListeners();
+        this.initMap();
     },
 
     // Load voucher data
     async loadVoucherData() {
         try {
-            // Try to get voucher from URL parameters
+            // First, try to get data from session storage
+            const storedVoucher = sessionStorage.getItem('selectedVoucher');
+            if (storedVoucher) {
+                this.voucher = JSON.parse(storedVoucher);
+                return;
+            }
+
+            // Fallback to URL parameters
             const urlParams = new URLSearchParams(window.location.search);
             const voucherId = urlParams.get('voucher');
 
             if (voucherId) {
-                // Load from API or storage
                 this.voucher = await this.fetchVoucherById(voucherId);
             } else {
-                // Use default voucher data
                 this.voucher = await this.getDefaultVoucher();
             }
         } catch (error) {
@@ -157,6 +164,30 @@ const VoucherDetailPage = {
         if (!container || !window.RestaurantModule) return;
 
         container.innerHTML = window.RestaurantModule.renderFilterSection();
+
+        // After rendering the filters, upgrade the DOM to initialize MDL components
+        setTimeout(() => {
+            if (typeof componentHandler !== 'undefined') {
+                componentHandler.upgradeDom();
+            }
+        }, 100);
+    },
+
+    // Setup filter event listeners
+    setupFilterListeners() {
+        if (!window.RestaurantModule) return;
+
+        // Use a timeout to ensure the filter elements are in the DOM
+        setTimeout(() => {
+            // Set up the listeners in the RestaurantModule
+            window.RestaurantModule.setupFilterListeners();
+
+            // Override the module's update function to call this page's render function
+            window.RestaurantModule.updateRestaurantList = () => {
+                this.renderRestaurantList();
+                this.updateMapMarkers(); // Update map on filter change
+            };
+        }, 200); // A slightly longer timeout to be safe
     },
 
     // Render restaurant list
@@ -173,28 +204,54 @@ const VoucherDetailPage = {
         if (countElement) {
             countElement.textContent = restaurants.length;
         }
+
+        // Update map markers if map is visible
+        if (this.map && document.getElementById('mapContainer').style.display !== 'none') {
+            this.updateMapMarkers();
+        }
     },
 
-    // Setup restaurant event listeners
-    setupRestaurantListeners() {
-        if (!window.RestaurantModule) return;
+    // Initialize map
+    initMap() {
+        if (document.getElementById('map')) {
+            this.map = L.map('map').setView([23.9738, 120.982], 7); // Center on Taiwan
 
-        // Override restaurant selection to use page-specific logic
-        const originalSelectRestaurant = window.RestaurantModule.selectRestaurant;
-        window.RestaurantModule.selectRestaurant = (restaurantId) => {
-            this.selectRestaurant(restaurantId);
-        };
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(this.map);
 
-        // Setup filter listeners
-        setTimeout(() => {
-            window.RestaurantModule.setupFilterListeners();
+            console.log('Map initialized');
+        }
+    },
 
-            // Override update method to use page elements
-            const originalUpdate = window.RestaurantModule.updateRestaurantList;
-            window.RestaurantModule.updateRestaurantList = () => {
-                this.renderRestaurantList();
-            };
-        }, 100);
+    // Update map markers
+    updateMapMarkers() {
+        if (!this.map) return;
+
+        // 1. Clear existing markers
+        this.mapMarkers.forEach(marker => this.map.removeLayer(marker));
+        this.mapMarkers = [];
+
+        // 2. Get filtered restaurants
+        const restaurants = window.RestaurantModule.getFilteredRestaurants();
+        if (restaurants.length === 0) return;
+
+        // 3. Add new markers
+        const markerBounds = [];
+        restaurants.forEach(restaurant => {
+            if (restaurant.coordinates && restaurant.coordinates.lat && restaurant.coordinates.lng) {
+                const marker = L.marker([restaurant.coordinates.lat, restaurant.coordinates.lng]);
+                marker.bindPopup(`<b>${restaurant.name}</b><br>${restaurant.address}`);
+                this.map.addLayer(marker);
+                this.mapMarkers.push(marker);
+                markerBounds.push([restaurant.coordinates.lat, restaurant.coordinates.lng]);
+            }
+        });
+
+        // 4. Adjust map view to fit markers
+        if (markerBounds.length > 0) {
+            this.map.fitBounds(markerBounds, { padding: [50, 50] });
+        }
     },
 
     // Setup page event listeners
@@ -221,68 +278,37 @@ const VoucherDetailPage = {
     switchView(view) {
         const listBtn = document.getElementById('listViewBtn');
         const mapBtn = document.getElementById('mapViewBtn');
-        const restaurantList = document.getElementById('restaurantList');
+        const listContainer = document.getElementById('restaurantList');
+        const mapContainer = document.getElementById('mapContainer');
 
         if (view === 'list') {
             listBtn.classList.add('active');
             mapBtn.classList.remove('active');
-            restaurantList.style.display = 'flex';
-            // Hide map container when implemented
+            listContainer.style.display = 'flex';
+            mapContainer.style.display = 'none';
         } else if (view === 'map') {
             listBtn.classList.remove('active');
             mapBtn.classList.add('active');
-            restaurantList.style.display = 'none';
-            // Show map container when implemented
-            alert('地圖檢視將在 Sprint 4 實作');
+            listContainer.style.display = 'none';
+            mapContainer.style.display = 'block';
+            
+            // Invalidate map size and update markers
+            setTimeout(() => {
+                if (this.map) {
+                    this.map.invalidateSize();
+                    this.updateMapMarkers();
+                }
+            }, 10);
         }
     },
 
-    // Select restaurant
-    selectRestaurant(restaurantId) {
-        if (!window.RestaurantModule) return;
 
-        const restaurant = window.RestaurantModule.getRestaurantById(restaurantId);
-        if (!restaurant) {
-            console.error('Restaurant not found:', restaurantId);
-            return;
-        }
-
-        this.selectedRestaurant = restaurant;
-        console.log('Selected restaurant:', restaurant);
-
-        // Show selection confirmation
-        this.showRestaurantSelection(restaurant);
-    },
-
-    // Show restaurant selection confirmation
-    showRestaurantSelection(restaurant) {
-        const message = `
-已選擇餐廳: ${restaurant.name}
-
-📍 地址: ${restaurant.address}
-📞 電話: ${restaurant.phone}
-⭐ 評分: ${restaurant.rating}
-💰 價位: ${this.getPriceRangeDisplay(restaurant.priceRange)}
-🕒 營業時間: ${restaurant.openHours}
-
-${restaurant.description}
-
-確認選擇此餐廳使用優惠券？
-        `;
-
-        if (confirm(message)) {
-            this.useVoucher();
-        }
-    },
 
     // Use voucher (navigate to usage page)
     useVoucher() {
-        // Store voucher and restaurant data for next page
+        // Store voucher data for next page
         if (this.voucher) {
             sessionStorage.setItem('selectedVoucher', JSON.stringify(this.voucher));
-        }
-        if (this.selectedRestaurant) {
-            sessionStorage.setItem('selectedRestaurant', JSON.stringify(this.selectedRestaurant));
         }
 
         // Navigate to usage page (Sprint 3 feature)
