@@ -76,12 +76,12 @@ const VoucherCard = {
     async getDefaultVoucher() {
         return {
             id: 'voucher_001',
-            name: '通用餐飲折價券',
+            name: '餐廳通用券',
             value: 100,
             currency: 'NT$',
             status: 'active',
             validUntil: '2024-12-31',
-            description: '全台餐廳通用折價券',
+            description: '全台餐廳通用券',
             terms: [
                 '適用於所有合作餐廳',
                 '單筆消費滿 500 元可使用',
@@ -96,7 +96,7 @@ const VoucherCard = {
             usageLimit: 1,
             issueDate: '2024-01-01',
             category: 'dining',
-            brandPartner: '全台餐廳聯盟'
+            brandPartner: '鄰家鮮生'
         };
     },
 
